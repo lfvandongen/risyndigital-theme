@@ -38,3 +38,5 @@ error_log
 # .htaccess
 .htaccess
 .htaccess.bk
+
+new-release.txt
