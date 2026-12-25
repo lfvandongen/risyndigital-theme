@@ -1,0 +1,19 @@
+.login {
+    & h1 a {
+        width: 100%;
+        height: 45px;
+        background-size: contain;
+    }
+
+    & .risyn-contact {
+        width: fit-content;
+        max-width: 30rem;
+        margin: 0 auto;
+        padding-inline: 1rem;
+        text-align: center;
+
+        & a {
+            text-decoration: none;
+        }
+    }
+}

@@ -1,0 +1,40 @@
+# Core
+/wp-admin/
+/wp-content/index.php
+/wp-content/languages
+/wp-content/plugins/index.php
+/wp-content/themes/index.php
+/wp-includes/
+/index.php
+/license.txt
+/readme.html
+/wp-*.php
+/xmlrpc.php
+
+# Configuration
+wp-config.php
+
+# Example themes
+/wp-content/themes/twenty*/
+
+# Example plugin
+/wp-content/plugins/*
+
+# Uploads
+/wp-content/uploads/
+
+# Log files
+error_log
+*.log
+
+# Ignore all folders within wp-content except themes
+/.well-known
+/wp-content/*
+!/wp-content/themes/
+
+# Ignore main.css
+/wp-content/themes/risyndigital-child/css/main.css
+
+# .htaccess
+.htaccess
+.htaccess.bk

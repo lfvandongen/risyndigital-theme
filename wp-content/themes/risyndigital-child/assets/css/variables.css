@@ -1,0 +1,61 @@
+/* Colors, fonts and sizes of this site. */
+@font-face { font-family: Poppins; font-weight: 400; font-display: swap; src: url('../fonts/poppins-400.woff2') format('woff2'); }
+@font-face { font-family: Poppins; font-weight: 500; font-display: swap; src: url('../fonts/poppins-500.woff2') format('woff2'); }
+@font-face { font-family: Poppins; font-weight: 600; font-display: swap; src: url('../fonts/poppins-600.woff2') format('woff2'); }
+@font-face { font-family: Poppins; font-weight: 700; font-display: swap; src: url('../fonts/poppins-700.woff2') format('woff2'); }
+
+:root {
+    /* Colors */
+    --risyn-color-primary: #4357AD;
+    --risyn-color-accent: #F9A23B;
+    --risyn-color-text: #1E1E1E;
+    --risyn-color-background: #FFFFFF;
+    --risyn-color-surface: #F4F3F0;
+    --risyn-color-accent-dark: #E38F1C;
+    --risyn-color-dark: #1E1E1E;
+    --risyn-color-on-dark: #FFFFFF;
+    --risyn-color-error: #B32D2E;
+    --risyn-color-border: #C4C4C4;
+    --risyn-color-shadow: rgb(0 0 0 / 16%);
+
+    /* Fonts */
+    --risyn-font-body: 'Poppins', system-ui, sans-serif;
+    --risyn-font-heading: var(--risyn-font-body);
+
+    /* Font sizes */
+    --risyn-font-size-small: 0.875rem;
+    --risyn-font-size-medium: 1rem;
+    --risyn-font-size-large: clamp(1.125rem, 1rem + 0.6vw, 1.25rem);
+    --risyn-font-size-x-large: clamp(1.25rem, 1.1rem + 0.8vw, 1.5rem);
+    --risyn-font-size-xx-large: clamp(1.5rem, 4vw, 3rem);
+
+    /* Layout */
+    --risyn-container: 100%;
+    --risyn-gutter: 2.5rem;
+    --risyn-space-l: 6.25rem;
+    --risyn-radius: 0.5rem;
+    --risyn-shadow: 0 3px 6px var(--risyn-color-shadow);
+
+    /* Animation */
+    --risyn-speed-fast: 0.3s;
+    --risyn-speed-normal: 0.5s;
+
+    /* Sidebar: use filter "none" for colored icons */
+    --risyn-sidebar-bg: var(--risyn-color-accent-dark);
+    --risyn-sidebar-icon-filter: brightness(0) invert(1);
+
+    /* Menu */
+    --risyn-menu-button-bg: var(--risyn-color-accent);
+    --risyn-menu-button-text: var(--risyn-color-text);
+    --risyn-menu-bg: #FFFFFF;
+    --risyn-menu-font: var(--risyn-font-body);
+    --risyn-menu-text: var(--risyn-color-text);
+    --risyn-menu-marker: var(--risyn-color-accent);
+    --risyn-menu-line: color-mix(in srgb, var(--risyn-color-text) 12%, transparent);
+}
+
+@media (min-width: 77.5rem) {
+    :root {
+        --risyn-space-l: 7.5rem;
+    }
+}

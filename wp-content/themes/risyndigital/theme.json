@@ -1,0 +1,199 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/theme.json",
+    "version": 3,
+    "settings": {
+        "appearanceTools": false,
+        "layout": {
+            "contentSize": "75rem",
+            "wideSize": "90rem"
+        },
+        "border": {
+            "color": false,
+            "radius": false,
+            "style": false,
+            "width": false
+        },
+        "shadow": {
+            "defaultPresets": false
+        },
+        "dimensions": {
+            "defaultAspectRatios": true
+        },
+        "color": {
+            "custom": false,
+            "customGradient": false,
+            "customDuotone": false,
+            "defaultPalette": false,
+            "defaultGradients": false,
+            "defaultDuotone": false,
+            "text": false,
+            "background": false,
+            "link": false,
+            "palette": [
+                {
+                    "slug": "primary",
+                    "name": "Primary",
+                    "color": "var(--risyn-color-primary, #4357AD)"
+                },
+                {
+                    "slug": "accent",
+                    "name": "Accent",
+                    "color": "var(--risyn-color-accent, #F9A23B)"
+                },
+                {
+                    "slug": "text",
+                    "name": "Text",
+                    "color": "var(--risyn-color-text, #1E1E1E)"
+                },
+                {
+                    "slug": "background",
+                    "name": "Background",
+                    "color": "var(--risyn-color-background, #FFFFFF)"
+                },
+                {
+                    "slug": "surface",
+                    "name": "Soft",
+                    "color": "var(--risyn-color-surface, #F4F3F0)"
+                }
+            ]
+        },
+        "typography": {
+            "customFontSize": false,
+            "defaultFontSizes": false,
+            "dropCap": false,
+            "fontStyle": false,
+            "fontWeight": false,
+            "letterSpacing": false,
+            "lineHeight": false,
+            "textDecoration": false,
+            "textTransform": false,
+            "writingMode": false,
+            "fluid": false,
+            "fontFamilies": [
+                {
+                    "slug": "body",
+                    "name": "Body",
+                    "fontFamily": "var(--risyn-font-body, system-ui, -apple-system, 'Segoe UI', sans-serif)"
+                },
+                {
+                    "slug": "heading",
+                    "name": "Heading",
+                    "fontFamily": "var(--risyn-font-heading, system-ui, -apple-system, 'Segoe UI', sans-serif)"
+                }
+            ],
+            "fontSizes": [
+                {
+                    "slug": "small",
+                    "name": "Small",
+                    "size": "var(--risyn-font-size-small, 1rem)",
+                    "fluid": false
+                },
+                {
+                    "slug": "medium",
+                    "name": "Normal",
+                    "size": "var(--risyn-font-size-medium, clamp(1.125rem, 1.087rem + 0.2vw, 1.25rem))",
+                    "fluid": false
+                },
+                {
+                    "slug": "large",
+                    "name": "Large",
+                    "size": "var(--risyn-font-size-large, clamp(1.375rem, 1.262rem + 0.6vw, 1.75rem))",
+                    "fluid": false
+                },
+                {
+                    "slug": "x-large",
+                    "name": "Extra large",
+                    "size": "var(--risyn-font-size-x-large, clamp(1.75rem, 1.525rem + 1.2vw, 2.5rem))",
+                    "fluid": false
+                },
+                {
+                    "slug": "xx-large",
+                    "name": "Huge",
+                    "size": "var(--risyn-font-size-xx-large, clamp(2.125rem, 1.788rem + 1.8vw, 3.25rem))",
+                    "fluid": false
+                }
+            ]
+        },
+        "spacing": {
+            "margin": false,
+            "padding": false,
+            "blockGap": null,
+            "customSpacingSize": false,
+            "defaultSpacingSizes": false,
+            "units": [
+                "rem"
+            ],
+            "spacingSizes": [
+                {
+                    "slug": "20",
+                    "name": "Tiny",
+                    "size": "0.5rem"
+                },
+                {
+                    "slug": "30",
+                    "name": "Small",
+                    "size": "1rem"
+                },
+                {
+                    "slug": "40",
+                    "name": "Medium",
+                    "size": "clamp(1.5rem, 3vw, 3rem)"
+                },
+                {
+                    "slug": "50",
+                    "name": "Large",
+                    "size": "clamp(2.5rem, 6vw, 5rem)"
+                },
+                {
+                    "slug": "60",
+                    "name": "Huge",
+                    "size": "clamp(4rem, 10vw, 8rem)"
+                }
+            ]
+        },
+        "custom": {
+            "radius": "0.5rem",
+            "tap": "3rem",
+            "measure": "70ch"
+        }
+    },
+    "styles": {
+        "color": {
+            "background": "var(--wp--preset--color--background)",
+            "text": "var(--wp--preset--color--text)"
+        },
+        "typography": {
+            "fontFamily": "var(--wp--preset--font-family--body)",
+            "fontSize": "var(--wp--preset--font-size--medium)",
+            "lineHeight": "1.6"
+        },
+        "elements": {
+            "heading": {
+                "typography": {
+                    "fontFamily": "var(--wp--preset--font-family--heading)",
+                    "lineHeight": "1.2"
+                }
+            },
+            "h1": {
+                "typography": {
+                    "fontSize": "var(--wp--preset--font-size--xx-large)"
+                }
+            },
+            "h2": {
+                "typography": {
+                    "fontSize": "var(--wp--preset--font-size--x-large)"
+                }
+            },
+            "h3": {
+                "typography": {
+                    "fontSize": "var(--wp--preset--font-size--large)"
+                }
+            },
+            "link": {
+                "color": {
+                    "text": "inherit"
+                }
+            }
+        }
+    }
+}

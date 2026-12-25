@@ -1,0 +1,52 @@
+/* Icon bar: above the footer on phones, fixed right on larger screens */
+aside.sidebar.risyn {
+    display: flex;
+    justify-content: center;
+    gap: var(--risyn-space-s);
+    padding: 0.5rem;
+    background: var(--risyn-sidebar-bg);
+
+    & a {
+        display: grid;
+        place-items: center;
+        width: var(--risyn-tap);
+        height: var(--risyn-tap);
+    }
+
+    & img {
+        width: 1.5625rem;
+        height: 1.5625rem;
+        object-fit: contain;
+        filter: var(--risyn-sidebar-icon-filter);
+        transition: scale var(--risyn-speed-fast) ease;
+    }
+
+    & a:is(:hover, :focus-visible) img {
+        scale: 1.25;
+    }
+}
+
+@media (min-width: 40rem) {
+    aside.sidebar.risyn {
+        position: fixed;
+        z-index: 20;
+        right: 0;
+        top: 80%;
+        gap: 0.625rem;
+        padding: 0.9375rem 0.625rem;
+        translate: 0 -50%;
+        flex-direction: column;
+        border-radius: var(--risyn-radius) 0 0 var(--risyn-radius);
+        box-shadow: var(--risyn-shadow);
+
+        & a {
+            width: 1.5625rem;
+            height: 1.5625rem;
+        }
+    }
+
+    /* Keeps content clear of the bar */
+    body:has(aside.sidebar.risyn) .row.risyn {
+        --risyn-gutter: 4.5rem;
+    }
+}

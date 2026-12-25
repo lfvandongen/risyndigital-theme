@@ -1,0 +1,44 @@
+.row.risyn.text-image {
+    /* Two columns, stacked on narrow screens */
+    & .blocks-container {
+        display: grid;
+        align-items: center;
+        gap: var(--risyn-space-m);
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+
+        &.reverse .image-group {
+            order: 1;
+        }
+    }
+
+    & .blocks-group {
+        min-width: 0;
+    }
+
+    & .block {
+        max-width: var(--risyn-measure);
+        margin-block: 0 var(--risyn-space-s);
+
+        & > :first-child {
+            margin-top: 0;
+        }
+
+        & > :last-child {
+            margin-bottom: 0;
+        }
+
+        &.image {
+            max-width: none;
+
+            & img {
+                display: block;
+                width: 100%;
+                border-radius: var(--risyn-radius);
+            }
+        }
+    }
+
+    &.is-align-center .block {
+        margin-inline: auto;
+    }
+}

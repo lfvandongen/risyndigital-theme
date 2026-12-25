@@ -1,0 +1,64 @@
+/* Ninja Forms. Labels are hidden, so give fields a placeholder. */
+.row:is(.risyn, .wp) .nf-form-cont {
+    text-align: left;
+
+    & :is(.nf-form-title, .nf-form-fields-required) {
+        display: none;
+    }
+
+    & .nf-field-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    & .field-wrap:not(.submit-wrap) :is(input:not([type="checkbox"], [type="radio"]), select, textarea) {
+        width: 100%;
+        padding: 0.75rem;
+        border: 1px solid var(--risyn-color-border);
+        border-radius: 8px;
+        background: #F7F7F7;
+        color: #000;
+        font: inherit;
+        font-size: 1rem;
+    }
+
+    & .textarea-wrap .nf-field-element::after {
+        content: unset;
+    }
+
+    & input[type="submit"] {
+        width: fit-content;
+        height: fit-content;
+        padding: 0.3125rem 1.25rem;
+        border: 0;
+        border-radius: 0;
+        background: var(--risyn-color-accent-dark);
+        color: #FFF;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all var(--risyn-speed-fast) ease;
+
+        &:hover {
+            background: color-mix(in srgb, var(--risyn-color-accent-dark), #000 45%);
+        }
+    }
+
+    & .submit-wrap .nf-field-element {
+        @media (max-width: 30rem) {
+            display: flex;
+            justify-content: center;
+        }
+    }
+
+    & .nf-error-msg {
+        color: var(--risyn-color-error);
+    }
+
+    & .nf-error .nf-field-element * {
+        border-color: var(--risyn-color-error);
+    }
+}

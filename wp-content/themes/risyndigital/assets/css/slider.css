@@ -1,0 +1,17 @@
+.row.risyn [data-risyn-slider] {
+    position: relative;
+
+    & :is(.swiper-button-prev, .swiper-button-next) {
+        width: var(--risyn-tap);
+        height: var(--risyn-tap);
+        border-radius: 50%;
+        background: var(--risyn-color-background);
+        color: var(--risyn-color-primary);
+        box-shadow: 0 0.25rem 1rem rgb(0 0 0 / 20%);
+    }
+
+    & :is(.swiper-button-prev, .swiper-button-next) svg {
+        width: 35%;
+        height: 35%;
+    }
+}

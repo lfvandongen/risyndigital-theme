@@ -1,0 +1,18 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "risyn/text-image",
+    "title": "[RD] Text + Image",
+    "description": "Full width row with text, image or both.",
+    "category": "design",
+    "icon": "align-pull-left",
+    "acf": {
+        "blockVersion": 3,
+        "mode": "preview",
+        "renderCallback": "risyn_render_row"
+    },
+    "supports": {
+        "align": false,
+        "anchor": true
+    }
+}

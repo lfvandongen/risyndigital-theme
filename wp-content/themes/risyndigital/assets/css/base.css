@@ -1,0 +1,149 @@
+/* Token defaults. Set your own values in the child's assets/css/variables.css. */
+:where(:root) {
+    --risyn-color-primary: #4357AD;
+    --risyn-color-accent: #F9A23B;
+    --risyn-color-text: #1E1E1E;
+    --risyn-color-background: #FFFFFF;
+    --risyn-color-surface: #F4F3F0;
+
+    --risyn-space-s: var(--wp--preset--spacing--30);
+    --risyn-space-m: var(--wp--preset--spacing--40);
+    --risyn-space-l: var(--wp--preset--spacing--50);
+    --risyn-space-xl: var(--wp--preset--spacing--60);
+
+    --risyn-container: var(--wp--style--global--content-size);
+    --risyn-gutter: clamp(1rem, 4vw, 3.5rem);
+    --risyn-radius: var(--wp--custom--radius);
+    --risyn-tap: var(--wp--custom--tap);
+    --risyn-measure: var(--wp--custom--measure);
+}
+
+body {
+    margin: 0;
+    overflow-wrap: break-word;
+}
+
+/* Element defaults only inside the website's own areas. */
+:is(main, .row, aside.sidebar.risyn) {
+    &,
+    & *,
+    & *::before,
+    & *::after {
+        box-sizing: border-box;
+    }
+
+    & :is(img, video, iframe) {
+        max-width: 100%;
+    }
+
+    & img {
+        height: auto;
+    }
+
+    & a {
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+    }
+
+    & :focus-visible {
+        outline: 3px solid var(--risyn-color-accent);
+        outline-offset: 2px;
+    }
+}
+
+.risyn-skip {
+    position: absolute;
+    left: -100vw;
+
+    &:focus {
+        left: var(--risyn-space-s);
+        top: var(--risyn-space-s);
+        z-index: 100;
+        background: var(--risyn-color-background);
+        padding: var(--risyn-space-s);
+    }
+}
+
+/* Only for screen readers. */
+.risyn-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* Layout */
+main {
+    min-height: 50vh;
+
+    & > :not(.row, .alignfull) {
+        width: min(100% - 2 * var(--risyn-gutter), var(--risyn-container));
+        margin-inline: auto;
+    }
+}
+
+.row:is(.risyn, .wp) {
+    & .row-container {
+        width: min(100% - 2 * var(--risyn-gutter), var(--risyn-container));
+        margin-inline: auto;
+    }
+
+    & .block.button-repeater {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--risyn-space-s);
+    }
+}
+
+/* Spacing and background of page rows (not Header or Footer). */
+.row.risyn:not(.header, .footer) {
+    --risyn-row-space: var(--risyn-space-l);
+    padding-block: var(--risyn-row-space);
+
+    &.has-space-none {
+        --risyn-row-space: 0px;
+    }
+
+    &.has-space-small {
+        --risyn-row-space: var(--risyn-space-m);
+    }
+
+    &.has-space-large {
+        --risyn-row-space: var(--risyn-space-xl);
+    }
+
+    &[class*="has-bg-color"] :is(h1, h2, h3, h4, h5, h6) {
+        color: inherit;
+    }
+
+    &.is-align-center {
+        text-align: center;
+
+        &
+
+/* WordPress blocks: close together, so headings and text read as one piece. */
+.row.wp {
+    padding-block: 0.5rem;
+
+    &:first-child {
+        padding-top: var(--risyn-space-l);
+    }
+
+    &:last-child {
+        padding-bottom: var(--risyn-space-l);
+    }
+
+    & .block > :first-child {
+        margin-top: 0;
+    }
+
+    & .block > :last-child {
+        margin-bottom: 0;
+    }
+
+    & .text-group {
+        max-width: var(--risyn-measure);
+    }
+}

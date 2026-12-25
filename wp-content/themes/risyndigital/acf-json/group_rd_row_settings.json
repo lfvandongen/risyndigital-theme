@@ -1,0 +1,121 @@
+{
+    "key": "group_rd_row_settings",
+    "title": "[RD] Row Settings",
+    "fields": [
+        {
+            "key": "field_rd_row_background",
+            "label": "Background",
+            "name": "risyn_background",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "",
+            "required": false,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "none": "None"
+            },
+            "default_value": "none",
+            "allow_null": 0,
+            "return_format": "value",
+            "multiple": 0,
+            "ui": 0,
+            "ajax": 0
+        },
+        {
+            "key": "field_rd_row_spacing",
+            "label": "Padding",
+            "name": "risyn_spacing",
+            "aria-label": "",
+            "type": "button_group",
+            "instructions": "",
+            "required": false,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "none": "None",
+                "small": "Small",
+                "normal": "Normal",
+                "large": "Large"
+            },
+            "default_value": "normal",
+            "allow_null": 0,
+            "return_format": "value",
+            "layout": "horizontal"
+        },
+        {
+            "key": "field_rd_row_align",
+            "label": "Text Alignment",
+            "name": "risyn_align",
+            "aria-label": "",
+            "type": "button_group",
+            "instructions": "",
+            "required": false,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "left": "Left",
+                "center": "Centered"
+            },
+            "default_value": "left",
+            "allow_null": 0,
+            "return_format": "value",
+            "layout": "horizontal"
+        },
+        {
+            "key": "field_rd_row_heading",
+            "label": "Title Tag",
+            "name": "risyn_heading",
+            "aria-label": "",
+            "type": "button_group",
+            "instructions": "Use H1 once per page, on the main title.",
+            "required": false,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "h2": "H2",
+                "h1": "H1"
+            },
+            "default_value": "h2",
+            "allow_null": 0,
+            "return_format": "value",
+            "layout": "horizontal"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "post"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [],
+    "active": false,
+    "description": "",
+    "show_in_rest": false,
+    "display_title": "",
+    "modified": 1798207203
+}

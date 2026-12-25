@@ -1,0 +1,42 @@
+/* Site-wide styles and helper classes. */
+.row:is(.risyn, .wp) {
+    & :is(h1, h2, h3, h4, h5, h6, strong, b) {
+        font-weight: 500;
+    }
+
+    & .text-group .block.text :is(h1, h2, h3, h4, h5, h6) {
+        margin: 3.125rem 0 0.9375rem;
+
+        &:first-child {
+            margin-top: 0;
+        }
+    }
+
+    & .risyn-shadow {
+        box-shadow: var(--risyn-shadow);
+    }
+
+    /* Parent needs position: relative */
+    & .risyn-cover {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    /* 3 lines, or set --lines */
+    & .risyn-clamp {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: var(--lines, 3);
+        overflow: hidden;
+    }
+
+    /* Set --min for the column width */
+    & .risyn-columns {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--min, 18rem)), 1fr));
+        gap: var(--risyn-space-m);
+    }
+}

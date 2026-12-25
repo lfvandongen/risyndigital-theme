@@ -1,0 +1,50 @@
+/* Outlined buttons, class "fill" for filled. Colors: Theme Settings */
+:is(.row:is(.risyn, .wp), .menu-drawer) .risyn-btn,
+main .wp-block-button__link {
+    --color: var(--button-color, var(--risyn-color-accent-dark));
+    --on-color: var(--button-text, var(--risyn-color-on-dark));
+
+    display: inline-block;
+    width: fit-content;
+    height: fit-content;
+    padding: 0.3125rem 1.25rem;
+    border: 1px solid var(--color);
+    border-radius: 0;
+    background: transparent;
+    color: var(--risyn-color-text);
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    transition: all var(--risyn-speed-fast) ease;
+
+    &:hover,
+    &:focus-visible {
+        background: var(--color);
+        color: var(--on-color);
+    }
+
+    &.fill {
+        background: var(--color);
+        color: var(--on-color);
+
+        &:hover {
+            border-color: color-mix(in srgb, var(--color) 70%, transparent);
+            background: color-mix(in srgb, var(--color) 70%, transparent);
+            backdrop-filter: blur(10px);
+        }
+    }
+
+    @media (max-width: 30rem) {
+        font-size: 0.875rem;
+    }
+}
+
+.row:is(.risyn, .wp) .block.button-repeater {
+    align-items: center;
+    gap: 0.9375rem;
+}
+
+.row:is(.risyn, .wp)[class*="has-bg-color"] .risyn-btn:not(:hover, :focus-visible, .fill) {
+    color: inherit;
+}
