@@ -1,0 +1,18 @@
+/* WordPress blocks in posts. */
+main {
+    .wp-block-table table {
+        width: 100%;
+        border-collapse: collapse;
+
+        & :is(td, th) {
+            border: 1px solid currentColor;
+            padding: var(--risyn-space-s);
+        }
+    }
+
+    .wp-block-quote {
+        margin-inline: 0;
+        padding-left: var(--risyn-space-s);
+        border-left: 4px solid var(--risyn-color-accent);
+    }
+}

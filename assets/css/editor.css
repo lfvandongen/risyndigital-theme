@@ -1,0 +1,4 @@
+/* Rows use the full width in the editor, as on the site. */
+.wp-block[data-type^="risyn/"] {
+    max-width: none;
+}
