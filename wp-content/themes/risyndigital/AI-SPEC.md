@@ -70,6 +70,43 @@ Nest everything inside `.row.risyn` (rows: `.row.risyn.<slug>`), `header .row.ri
 or `aside.sidebar.risyn`. No bare element or global class selectors. Only `:root` variables and `body` are global.
 Colors: Theme Settings > Colors (administrators; name + picker). Each gets a fixed variable `--risyn-color1`, `--risyn-color2`, ... plus `-text` for readable text on it. The Color select of buttons and the row Background list them by name; rows get `has-bg-colorN`.
 
+## CSS nesting
+Applies to all CSS on every site. Write it nested like SCSS, as far as native CSS allows. Never `&__element`.
+- One root selector per component; everything else sits inside it. No repeated prefixes in flat rules.
+- Each level of the markup is its own nested block; states, modifiers and pseudo-elements sit inside their element.
+- Media queries go inside the selector they change. Exception: `::before` and `::after` cannot hold a media query,
+  so put the pseudo-element inside the media query there.
+```css
+.row.risyn.example {
+    & .block {
+        padding: 30px;
+
+        &:hover {
+            border-color: var(--risyn-color-accent);
+        }
+
+        @media screen and (max-width: 767.98px) {
+            padding: 20px;
+        }
+    }
+}
+```
+
+## If statements
+Applies to every row and option page template.
+- Wrap each `.blocks-group` in one check on all values printed inside it.
+- Check every value again before printing its element, repeater sub fields too. Skip empty repeater items.
+- Print nothing at all when the row is empty.
+```php
+<?php if ($title || $items): ?>
+    <div class="blocks-group text-group">
+        <?php if ($title): ?>
+            <h2><?php echo esc_html($title); ?></h2>
+        <?php endif; ?>
+    </div>
+<?php endif; ?>
+```
+
 ## Override contract
 Same relative path in the child replaces the parent file. Exceptions: both `functions.php` run, `style.css` is only a header.
 Site-specific PHP (post types) goes in `inc/<name>.php`. Use `get_theme_file_path()` or `risyn_files()`, never `__DIR__`.
@@ -80,7 +117,7 @@ Deliberately plain: white, no background effects, no scroll effects. Risyn Digit
 Colors and fonts: `variables.css` and Theme Settings > Colors. Add effects only when a design asks for them.
 
 ## Rules
-- No SCSS, build step, jQuery, CSS `@layer`, CDNs or remote fonts. Native CSS nesting, never `&__element`.
+- No SCSS, build step, jQuery, CSS `@layer`, CDNs or remote fonts. Follow "CSS nesting" and "If statements".
 - Colors and sizes via `--risyn-*` variables. No plugin-specific code (WooCommerce) in the parent.
 - PHP names start with `risyn_`. Short English comments. Backend strings in English.
 - Audience includes 50+: body text 16px or more, visible focus, contrast 4.5:1, one H1 per page.
@@ -93,7 +130,7 @@ Before release: editor matches site, mobile menu works, forms send, LiteSpeed pu
 ## Built into the parent
 
 - SEO fallback (description, Open Graph) only when no SEO plugin is active.
-- XML-RPC off, usernames hidden, login locked for 15 minutes after 5 failures.
+- XML-RPC off, usernames hidden, login locked for 15 minutes (username after 5 failures, IP address after 20).
 - "Duplicate" for pages and posts.
 - Every `assets/fonts/*.woff2` is preloaded.
 - Updates from GitHub: set `RISYN_GITHUB_REPO` in `inc/updates.php`; raise `Version` to release.

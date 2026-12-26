@@ -40,8 +40,10 @@ add_filter('update_themes_risyndigital.com', function ($update, array $theme, st
         || !preg_match('/^Version:\s*([\d.]+)/m', wp_remote_retrieve_body($response), $version)) {
         return $update;
     }
+    preg_match('/^Requires PHP:\s*([\d.]+)/m', wp_remote_retrieve_body($response), $php);
     return [
         'theme' => $stylesheet,
+        'requires_php' => $php[1] ?? '',
         'version' => $version[1],
         'url' => 'https://github.com/' . RISYN_GITHUB_REPO,
         'package' => risyn_github_api('zipball/' . RISYN_GITHUB_BRANCH),

@@ -1,7 +1,8 @@
 <?php
 defined('ABSPATH') || exit;
 
-const RISYN_LOGIN_ATTEMPTS = 5;
+const RISYN_LOGIN_ATTEMPTS = 5;      // Per IP address and username.
+const RISYN_LOGIN_IP_ATTEMPTS = 20;  // Per IP address, all usernames together.
 
 // XML-RPC off.
 if (defined('XMLRPC_REQUEST') && XMLRPC_REQUEST) {
@@ -38,14 +39,21 @@ add_action('template_redirect', function () {
     }
 }, 1);
 
-// Login limit per IP address: 5 failures lock it for 15 minutes.
-function risyn_login_key(): string
+// Login limit: 5 failures lock a username, 20 lock the IP address, for 15 minutes. Behind a proxy many
+// visitors share one IP address, so one person's typos must not lock out the others.
+function risyn_login_key(string $username = ''): string
 {
-    return 'risyn_login_' . md5($_SERVER['REMOTE_ADDR'] ?? '');
+    return 'risyn_login_' . md5(($_SERVER['REMOTE_ADDR'] ?? '') . '|' . strtolower(trim($username)));
+}
+
+function risyn_login_locked(string $username): bool
+{
+    return (int) get_transient(risyn_login_key()) >= RISYN_LOGIN_IP_ATTEMPTS
+        || (int) get_transient(risyn_login_key($username)) >= RISYN_LOGIN_ATTEMPTS;
 }
 
 add_filter('authenticate', function ($user, $username) {
-    if ($username && (int) get_transient(risyn_login_key()) >= RISYN_LOGIN_ATTEMPTS) {
+    if ($username && risyn_login_locked($username)) {
         return new WP_Error('risyn_locked', __('Too many attempts. Try again in 15 minutes.', 'risyndigital'));
     }
     // Never reveal whether a username exists.
@@ -55,11 +63,25 @@ add_filter('authenticate', function ($user, $username) {
     return $user;
 }, 100, 2);
 
-add_action('wp_login_failed', function () {
-    $count = (int) get_transient(risyn_login_key());
-    if ($count < RISYN_LOGIN_ATTEMPTS) {
-        set_transient(risyn_login_key(), $count + 1, 15 * MINUTE_IN_SECONDS);
+add_action('wp_login_failed', function (string $username) {
+    if (risyn_login_locked($username)) {
+        return;
+    }
+    foreach ([risyn_login_key(), risyn_login_key($username)] as $key) {
+        set_transient($key, (int) get_transient($key) + 1, 15 * MINUTE_IN_SECONDS);
     }
 });
 
-add_action('wp_login', fn() => delete_transient(risyn_login_key()));
+add_action('wp_login', function (string $login, WP_User $user) {
+    delete_transient(risyn_login_key($login));
+    delete_transient(risyn_login_key($user->user_email));
+}, 10, 2);
+
+// "Lost your password?" answers the same for unknown accounts.
+add_filter('lostpassword_errors', function (WP_Error $errors, $user) {
+    if (!$user && ($GLOBALS['pagenow'] ?? '') === 'wp-login.php' && !array_diff($errors->get_error_codes(), ['invalid_email'])) {
+        wp_safe_redirect(!empty($_REQUEST['redirect_to']) ? wp_unslash($_REQUEST['redirect_to']) : 'wp-login.php?checkemail=confirm');
+        exit;
+    }
+    return $errors;
+}, 100, 2);
